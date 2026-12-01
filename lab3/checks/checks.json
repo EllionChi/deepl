@@ -1,0 +1,203 @@
+{
+  "initial_loss": {
+    "scratch": 2.047884702682495,
+    "frozen": 1.9243942499160767
+  },
+  "params": [
+    {
+      "regime": "scratch",
+      "total": 11179590,
+      "trainable": 11179590,
+      "groups": [
+        [
+          11179590,
+          0.003
+        ]
+      ],
+      "leaked": false,
+      "match": true
+    },
+    {
+      "regime": "frozen",
+      "total": 11179590,
+      "trainable": 3078,
+      "groups": [
+        [
+          3078,
+          0.003
+        ]
+      ],
+      "leaked": false,
+      "match": true
+    },
+    {
+      "regime": "unfreeze",
+      "total": 11179590,
+      "trainable": 8396806,
+      "groups": [
+        [
+          3078,
+          0.003
+        ],
+        [
+          8393728,
+          0.0003
+        ]
+      ],
+      "leaked": false,
+      "match": true
+    }
+  ],
+  "state": {
+    "frozen": {
+      "modules": [
+        {
+          "module": "conv1",
+          "params": false,
+          "stats": null,
+          "match": true
+        },
+        {
+          "module": "bn1",
+          "params": false,
+          "stats": false,
+          "match": true
+        },
+        {
+          "module": "layer1",
+          "params": false,
+          "stats": false,
+          "match": true
+        },
+        {
+          "module": "layer2",
+          "params": false,
+          "stats": false,
+          "match": true
+        },
+        {
+          "module": "layer3",
+          "params": false,
+          "stats": false,
+          "match": true
+        },
+        {
+          "module": "layer4",
+          "params": false,
+          "stats": false,
+          "match": true
+        },
+        {
+          "module": "fc",
+          "params": true,
+          "stats": null,
+          "match": true
+        }
+      ],
+      "layer1.0.bn1": {
+        "running_mean": 0.0,
+        "running_var": 0.0
+      }
+    },
+    "unfreeze": {
+      "modules": [
+        {
+          "module": "conv1",
+          "params": false,
+          "stats": null,
+          "match": true
+        },
+        {
+          "module": "bn1",
+          "params": false,
+          "stats": false,
+          "match": true
+        },
+        {
+          "module": "layer1",
+          "params": false,
+          "stats": false,
+          "match": true
+        },
+        {
+          "module": "layer2",
+          "params": false,
+          "stats": false,
+          "match": true
+        },
+        {
+          "module": "layer3",
+          "params": false,
+          "stats": false,
+          "match": true
+        },
+        {
+          "module": "layer4",
+          "params": true,
+          "stats": true,
+          "match": true
+        },
+        {
+          "module": "fc",
+          "params": true,
+          "stats": null,
+          "match": true
+        }
+      ],
+      "layer1.0.bn1": {
+        "running_mean": 0.0,
+        "running_var": 0.0
+      }
+    },
+    "frozen_plain_train": {
+      "modules": [
+        {
+          "module": "conv1",
+          "params": false,
+          "stats": null,
+          "match": true
+        },
+        {
+          "module": "bn1",
+          "params": false,
+          "stats": true,
+          "match": false
+        },
+        {
+          "module": "layer1",
+          "params": false,
+          "stats": true,
+          "match": false
+        },
+        {
+          "module": "layer2",
+          "params": false,
+          "stats": true,
+          "match": false
+        },
+        {
+          "module": "layer3",
+          "params": false,
+          "stats": true,
+          "match": false
+        },
+        {
+          "module": "layer4",
+          "params": false,
+          "stats": true,
+          "match": false
+        },
+        {
+          "module": "fc",
+          "params": true,
+          "stats": null,
+          "match": true
+        }
+      ],
+      "layer1.0.bn1": {
+        "running_mean": 0.09283638000488281,
+        "running_var": 0.12031435966491699
+      }
+    }
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "regime": "frozen",
+  "seed": 3,
+  "settings": {
+    "seed": 3,
+    "regime": "frozen",
+    "classes": [
+      "buildings",
+      "forest",
+      "glacier",
+      "mountain",
+      "sea",
+      "street"
+    ],
+    "img_size": 160,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "train_transform": [
+      "RandomResizedCrop(size=(160, 160), scale=(0.7, 1.0), ratio=(0.75, 1.3333), interpolation=bilinear, antialias=True)",
+      "RandomHorizontalFlip(p=0.5)",
+      "ToTensor()",
+      "Normalize(mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225))"
+    ],
+    "eval_transform": [
+      "Resize(size=(160, 160), interpolation=bilinear, max_size=None, antialias=True)",
+      "ToTensor()",
+      "Normalize(mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225))"
+    ],
+    "model": {
+      "arch": "resnet18",
+      "weights": "IMAGENET1K_V1",
+      "fc": "Linear(512, 6)",
+      "bn_momentum": 0.1,
+      "bn_eps": 1e-05,
+      "trainable": [
+        "fc"
+      ],
+      "eval_modules": [
+        "conv1",
+        "bn1",
+        "layer1",
+        "layer2",
+        "layer3",
+        "layer4"
+      ],
+      "dtype": "float32"
+    },
+    "optimizer": {
+      "name": "AdamW",
+      "weight_decay": 0.0001,
+      "defaults": {
+        "lr": 0.001,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0001,
+        "amsgrad": false,
+        "foreach": null,
+        "maximize": false,
+        "capturable": false,
+        "differentiable": false,
+        "fused": null
+      },
+      "groups": [
+        {
+          "n_params": 3078,
+          "lr": 0.003,
+          "weight_decay": 0.0001
+        }
+      ]
+    },
+    "loop": {
+      "epochs": 8,
+      "steps_per_epoch": 38,
+      "total_steps": 304,
+      "train_batch_size": 32,
+      "shuffle": true,
+      "drop_last": false,
+      "num_workers": 0,
+      "eval_batch_size": 64,
+      "loss": "CrossEntropyLoss",
+      "scheduler": null,
+      "grad_clip": null,
+      "mixed_precision": false
+    }
+  },
+  "git_commit": "unknown",
+  "git_dirty": null,
+  "split_sha256": "2355c7d27aa1ee5ebd86f5d4a5fa396181a647cd0c5336a4f380ce965a3fd039",
+  "versions": {
+    "python": "3.12.16",
+    "torch": "2.5.1+cpu",
+    "torchvision": "0.20.1+cpu"
+  },
+  "device": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.6879748968283336,
+      "val_macro_f1": 0.8857886933783767
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.2912048800786336,
+      "val_macro_f1": 0.88902870989329
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.24735154310862223,
+      "val_macro_f1": 0.892482772255185
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.2248820796608925,
+      "val_macro_f1": 0.8725848159612039
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.2070405884583791,
+      "val_macro_f1": 0.8767280949099935
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.2066086369752884,
+      "val_macro_f1": 0.8765676282323169
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.17613746364911398,
+      "val_macro_f1": 0.8899791479492755
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.18958319505055746,
+      "val_macro_f1": 0.8885955696095422
+    }
+  ],
+  "train_time_s": 222.10395109999808
+}
